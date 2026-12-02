@@ -152,8 +152,8 @@ httpOnly-cookie sessions, and HTTPS everywhere.
 
 ## GitHub Pages
 
-The frontend deploys automatically to GitHub Pages on every push to `main`
-(`.github/workflows/pages.yml`), at https://khievpov.github.io/nova-partner-payment.github.io/.
+The frontend is built and pushed to the `gh-pages` branch on every push to `main`
+(`.github/workflows/pages.yml`). In Settings → Pages, set Source to "Deploy from a branch", branch `gh-pages`, folder `/ (root)`. It is served, at https://khievpov.github.io/nova-partner-payment.github.io/.
 
 GitHub Pages only hosts static files, so the Express backend and PostgreSQL are **not** deployed there.
 Host the backend somewhere else, then set the repository variable `VITE_API_URL`
