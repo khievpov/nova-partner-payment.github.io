@@ -1,19 +1,27 @@
 import { auth } from './store';
 import router from './router';
+import { demoRequest } from './demo';
 
 const BASE = import.meta.env.VITE_API_URL || '/api';
+export const DEMO = import.meta.env.VITE_DEMO === 'true';
 
 async function request(path, { method = 'GET', body } = {}) {
   const headers = { 'Content-Type': 'application/json' };
   if (auth.token) headers.Authorization = `Bearer ${auth.token}`;
 
-  let res;
-  try {
-    res = await fetch(`${BASE}${path}`, { method, headers, body: body ? JSON.stringify(body) : undefined });
-  } catch {
-    throw new Error('Cannot reach the server. Is the backend running?');
+  let res, data;
+  if (DEMO) {
+    const r = await demoRequest(path, { method, body, headers });
+    res = { status: r.status, ok: r.status < 400 };
+    data = r.data;
+  } else {
+    try {
+      res = await fetch(`${BASE}${path}`, { method, headers, body: body ? JSON.stringify(body) : undefined });
+    } catch {
+      throw new Error('Cannot reach the server. Is the backend running?');
+    }
+    data = await res.json().catch(() => ({}));
   }
-  const data = await res.json().catch(() => ({}));
   if (res.status === 401 && auth.token) {
     auth.clear();
     router.push({ name: 'auth' });

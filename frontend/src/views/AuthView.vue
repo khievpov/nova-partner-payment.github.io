@@ -24,6 +24,14 @@
       <hr class="divider" />
 
       <p v-if="error" class="error" role="alert">{{ error }}</p>
+      <div v-if="DEMO && mode === 'signin'" class="demo">
+        <p class="hint">Demo mode: sample data, saved only in this browser. Password <b>password123</b>.</p>
+        <div class="demo-row">
+          <button v-for="u in DEMO_USERS" :key="u.email" type="button" class="btn btn-soft demo-btn"
+                  @click="email = u.email; password = 'password123'">Use {{ u.label }}</button>
+          <button type="button" class="btn btn-soft demo-btn" @click="resetDemo(); error = 'Demo data reset'">Reset</button>
+        </div>
+      </div>
       <p v-if="mode === 'register' && !error" class="hint">Use your work email. Password must be at least 8 characters. New accounts start as staff; an admin can promote you.</p>
 
       <div class="actions">
@@ -52,7 +60,8 @@ import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import AppHeader from '../components/AppHeader.vue';
 import AppIcon from '../components/AppIcon.vue';
-import { api } from '../api';
+import { api, DEMO } from '../api';
+import { DEMO_USERS, resetDemo } from '../demo';
 import { auth } from '../store';
 
 const router = useRouter();
@@ -100,6 +109,10 @@ async function submit() {
 .field.pad { padding-left: 34px; }
 .password::placeholder { letter-spacing: 0.35em; font-size: 20px; }
 .divider { border: 0; border-top: 2px solid var(--accent); margin: 50px 0 30px; opacity: 0.8; }
+.demo { display: grid; gap: 8px; }
+.demo .hint { margin: 0; }
+.demo-row { display: flex; gap: 8px; justify-content: center; }
+.demo-btn { padding: 6px 12px; font-size: 13px; }
 .hint { margin: -10px 0 0; font-size: 12px; color: var(--text-dim); text-align: center; }
 .actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
 .main { flex: 0 1 172px; }

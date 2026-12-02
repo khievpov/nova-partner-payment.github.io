@@ -159,4 +159,7 @@ GitHub Pages only hosts static files, so the Express backend and PostgreSQL are 
 Host the backend somewhere else, then set the repository variable `VITE_API_URL`
 (Settings → Secrets and variables → Actions → Variables), e.g. `https://api.example.com/api`, and
 set `CORS_ORIGIN=https://khievpov.github.io` on the backend. Re-run the workflow to rebuild.
-Until then, the site loads but sign-in shows "Cannot reach the server".
+Until `VITE_API_URL` is set, the Pages build runs in **demo mode** (`VITE_DEMO=true`): a stand-in for the API
+(`frontend/src/demo.js`) runs in the browser with the same sample data as `db:seed`, saved only in that browser's
+localStorage. Sign in with `admin@company.test` or `staff@company.test` (password `password123`), or use the buttons on
+the sign-in screen. To try demo mode locally: `VITE_DEMO=true npm run dev`.
